@@ -69,10 +69,8 @@ RESULTS_DIR="benchmark_results/data/raw_data"
 
 mkdir -p "../$RESULTS_DIR" || exit 
 
-# SEEDS=(0 42 31415 271828 1618033)
-# KS=(4 10 32)
-SEEDS=(0)
-KS=(4)
+SEEDS=(0 42 31415 271828 1618033)
+KS=(4 10 32)
 
 # ===============
 # Main Benchmark
