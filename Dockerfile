@@ -35,3 +35,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         r-cran-readr r-cran-rpostgres r-cran-scales r-cran-showtext r-cran-stringr \
         r-cran-svglite r-cran-tidyr r-cran-tidyverse r-cran-tikzdevice r-cran-viridis r-cran-zoo \
     && rm -rf /var/lib/apt/lists/*
+
+# r2u's system package installer needs root or D-Bus. Use regular R libraries
+# when running the shell as the owner of the checkout.
+RUN sed -i 's/^suppressMessages(bspm::enable())$/if (identical(Sys.info()[["effective_user"]], "root")) &/' \
+        /etc/R/Rprofile.site
