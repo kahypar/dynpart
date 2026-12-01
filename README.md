@@ -28,6 +28,36 @@ The results presented in the paper "DynPart: Fully Dynamic Hypergraph Partitioni
 Getting Started
 -----------
 
+### Docker
+
+From the root of the checkout, build the development image and open a shell.
+
+```sh
+docker build -t dynpart-dev .
+docker run --rm -it --user "$(id -u):$(id -g)" -e HOME=/tmp \
+    -v "$PWD:/workspace" dynpart-dev
+```
+
+The image includes the C++ toolchain, profiling tools, and the R, Python and TeX
+packages used to reproduce the figures and tables. To skip the plotting
+dependencies, build with `docker build --target build-tools -t dynpart-dev .`.
+The shell starts in the mounted checkout. Build outputs, downloaded datasets and
+figures are written there with your user ID.
+
+Inside the container, build DynPart and check the executable.
+
+```sh
+cmake -S . -B build --preset=default
+cmake --build build --target MtKaHyPar --parallel 2
+./build/mt-kahypar/application/MtKaHyPar --help
+```
+
+The first configure downloads the CMake dependencies from GitHub. To generate
+the paper's figures from the published results, run the
+[fast evaluation](#fast-evaluation-reproduction) in the full image.
+
+### Native build
+
 Requirements:
 
  - A 64-bit Linux operating system.
@@ -46,7 +76,7 @@ The following command will install most of the required dependencies on a Ubuntu
 
     sudo apt-get install libtbb-dev libhwloc-dev libboost-program-options-dev
 
-### Build Commands
+#### Build Commands
 
 To build DynPart, use the following commands:
 
