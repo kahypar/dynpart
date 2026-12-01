@@ -86,7 +86,7 @@ plot_pareto <- function(df) {
         scale_y_log10() +
         guides(color = guide_legend(ncol = 2), shape = guide_legend(ncol = 1))
 
-    save(file_name = "parameter-tuning_combi_pareto", plot_dir = plot_dir, plot = p, width = 3.2, height = 2.5)
+    save(file_name = "fig_1_parameter-tuning_combi_pareto", plot_dir = plot_dir, plot = p, width = 3.2, height = 2.5)
     p
 }
 

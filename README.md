@@ -20,10 +20,10 @@ DynPart
 DynPart is a dynamic hypergraph partitioning algorithm that can efficiently maintain a high-quality balanced partition of a hypergraph under dynamic changes. Changes include the insertion and deletion of hyperedges, vertices and pins. DynPart computes a initial partition of the hypergraph using the Mt-KaHyPar framework. It utilizes incremental refinement, localized FM-based refinement and V-Cycles to move vertices between blocks on the fly and maintain a high-quality partition.
 
 ### Mt-KaHyPar
-DynPart is based on the [Mt-KaHyPar][Mt-KaHyPar] framework. There are currently no plans to merge this branch into the main Mt-KaHyPar project. If you plan to partition non-dynamic hypergraphs, we recommend using Mt-KaHyPar instead of DynPart.
+DynPart is based on the [Mt-KaHyPar][Mt-KaHyPar] framework. If you plan to partition non-dynamic hypergraphs, we recommend using Mt-KaHyPar instead of DynPart.
 
 ### Reproducing Results
-The results presented in the paper "DynPart: Fully Dynamic Hypergraph Partitioning" can be reproduced using the instructions below. The datasets and the raw benchmark result can be found in the [Zenodo repository](TODO).
+The results presented in the paper "DynPart: Fully Dynamic Hypergraph Partitioning" can be reproduced using the instructions in the [Reproducing Results](#reproducing-results) section. The datasets and the raw benchmark result can be found in the [Zenodo repository](https://zenodo.org/records/23667029).
 
 Getting Started
 -----------
@@ -85,23 +85,29 @@ To dynamically partition a **hypergraph** and its **changelist**, run the follow
 
 Run `--help` for a detailed description of the different program options. The most relevant options for dynamic partitioning are listed under **Dynamic Options** and start with the prefix `--d-`.
 
-[//]: # (To enable writing the partition to a file after partitioning, you can add the following command line parameters to the partitioning call:)
-
-[//]: # ()
-[//]: # (    --d-write-partition-file=true --d-partition-output-folder=<path/to/folder>)
-
-[//]: # ()
-[//]: # (The partition file name is generated automatically based on parameters such as `k`, `imbalance`, `seed` and the input file name and will be located in the folder specified by `--partition-output-folder`. If you do not provide a partition output folder, the partition file will be placed in the same folder as the input hypergraph file.)
-
 Reproducing Results
 -----------
 
 In the paper "DynPart: Fully Dynamic Hypergraph Partitioning" we benchmark DynPart in two different types of experiments. The first category evaluates the performance of DynPart on a set of 100 hypergraph partitioning benchmark instances with
 three different fully dynamic update workloads. The second category evaluates the performance of DynPart on a set of graphs commonly used in dynamic graph partitioning, streaming the vertices.
 
-### Fully Dynamic Hypergraph Partitioning Experiments
+For simplicity, we provide scripts to download the datasets, run the benchmarks, extract the results and plot the figures presented in the paper. The scripts can be found in the `scripts` directory.
 
-To reproduce the results of the fully dynamic hypergraph partitioning experiments, download the three changelist datasets from the [Zenodo repository](TODO). Each dataset contains the pre-processed hypergraphs and the corresponding changelists. More information on the individual changelist types can be found in the paper. The files corresponding to the datasets are:
+### Reproduce all Benchmarks
+To run and evaluate all experiments and plot the results, run the following commands:
+    
+    cd scripts
+    ./run_all.sh
+
+### Fast Evaluation Reproduction: 
+To quickly evaluate the results of the experiments presented in the paper without re-running the benchmarks use the following commands to download the benchmark results from the Zenodo repository and plot the results, run the following commands:
+
+    cd scripts
+    ./download_results.sh
+    ./plot.sh
+
+
+<!-- To reproduce the results of the fully dynamic hypergraph partitioning experiments, download the three changelist datasets from the [Zenodo repository](https://zenodo.org/records/23667029). Each dataset contains the pre-processed hypergraphs and the corresponding changelists. More information on the individual changelist types can be found in the paper. The files corresponding to the datasets are:
 
 1. **Mixed**: dynamic_hypergraph_changelist_mixed.zip
 2. **Random Walk**: dynamic_hypergraph_changelist_random_walk.zip
@@ -149,7 +155,7 @@ Additionally the experiments, sweep over the following strategy configurations:
 
 **Other Experiments**
 
-The other reported experiments like the analysis of sub-runtimes are performed using the data from the main experiment.
+The other reported experiments like the analysis of sub-runtimes are performed using the data from the main experiment. -->
 
 ### Streaming Experiments
 

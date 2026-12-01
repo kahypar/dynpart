@@ -353,7 +353,7 @@ get_df <- function(csv_path) {
 }
 
 get_df_processed <- function(csv_path) {
-  print("Reading CSVs...")
+  print(paste("Reading CSVs from", csv_path))
   files <- list.files(csv_path, pattern = "\\.csv$", full.names = TRUE)
   if (length(files) == 0) stop(paste("No CSV files found in", csv_path))
   bind_rows(map_dfr(files, ~ read_csv(.x, show_col_types = FALSE)))

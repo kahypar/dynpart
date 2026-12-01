@@ -121,7 +121,7 @@ plot_combined <- function(p1, p2) {
 
     combined_plot <- p1 + p2 + plot_layout(nrow = 1, widths = c(1.3, 1), guides = "collect")
 
-    save(file_name = "parameter-tuning_vcycle_stepsize_combined", plot_dir = plot_dir, plot = combined_plot, width = 7, height = 2.2)
+    save(file_name = "fig_7_parameter-tuning_vcycle_stepsize_combined", plot_dir = plot_dir, plot = combined_plot, width = 7, height = 2.2)
 }
 
 

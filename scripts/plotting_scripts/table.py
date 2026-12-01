@@ -41,7 +41,7 @@ latex += r"""
 \end{tabular}
 """
 
-with open("../../benchmark_results/plots/parameter-tuning_combi_table.tex", "w") as f:
+with open("../../benchmark_results/plots/table_2_parameter-tuning_combi_table.tex", "w") as f:
     f.write(latex)
 
 print("LaTeX table (table 2) saved to: benchmark_results/plots/parameter-tuning_combi_table.tex")

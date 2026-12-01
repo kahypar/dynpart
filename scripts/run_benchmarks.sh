@@ -1,4 +1,6 @@
-cd -- "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")" || exit 1
+set -euo pipefail
+
+echo "Working directory: $(pwd)"
 
 MAX_JOBS=1  # Default: sequential execution
 
@@ -61,8 +63,9 @@ cd ../build || exit
 cmake .. --preset=default
 make MtKaHyPar -j
 
+cd ../scripts || exit
 
-RESULTS_DIR=benchmark_results/raw # Results will be stored in this directory
+RESULTS_DIR="benchmark_results/data/raw_data"
 
 mkdir -p "../$RESULTS_DIR" || exit 
 
@@ -95,7 +98,7 @@ for graph_and_changelist in "${GRAPH_DIRS_AND_CHANGELISTS_ENDINGS[@]}"; do
           echo "Running Vcycle 5% Strategy for graph $graph with k=$k and seed=$seed"
           run_parallel ./mt-kahypar/application/MtKaHyPar -h $DATA_DIR/$GRAPH_DIR/$graph/$graph.hgr --d-changes-file $DATA_DIR/$GRAPH_DIR/$graph/${graph%.hgr}.$CHANGELIST_ENDING --preset-type=mutable -o km1 -k $k -e 0.03 -v 0 --p-enable-community-detection=0 --d-setup-moves-count 1 --d-strategy "localFM_rebalance_vcycle" --d-sb-threshold 5 --d-fm-buffer 100 --seed $seed --d-result-folder "../$RESULTS_DIR/$GRAPH_DIR/" --d-vcycle-step-size-pct 0.05 --d-server 1
           echo "Running Vcycle 10% Strategy for graph $graph with k=$k and seed=$seed"
-          run_parallel ./mt-kahypar/application/MtKaHyPar -h $DATA_DIR/$GRAPH_DIR/$graph/$graph.hgr --d-changes-file $DATA_DIR/$GRAPH_DIR/$graph/${graph%.hgr}.$CHANGELIST_ENDING --preset-type=mutable -o km1 -k $k -e 0.03 -v 0 --p-enable-community-detection=0 --d-setup-moves-count 1 --d-strategy "localFM_rebalance_vcycle" --d-sb-threshold 5 --d-fm-buffer 100 --seed $seed --d-result-folder "../$RESULTS_DIR/$GRAPH_DIR/" --d-vcycle-step-size-pct 0. --d-server 1
+          run_parallel ./mt-kahypar/application/MtKaHyPar -h $DATA_DIR/$GRAPH_DIR/$graph/$graph.hgr --d-changes-file $DATA_DIR/$GRAPH_DIR/$graph/${graph%.hgr}.$CHANGELIST_ENDING --preset-type=mutable -o km1 -k $k -e 0.03 -v 0 --p-enable-community-detection=0 --d-setup-moves-count 1 --d-strategy "localFM_rebalance_vcycle" --d-sb-threshold 5 --d-fm-buffer 100 --seed $seed --d-result-folder "../$RESULTS_DIR/$GRAPH_DIR/" --d-vcycle-step-size-pct 0.1 --d-server 1
           echo "Running Local FM Strategy for graph $graph with k=$k and seed=$seed"
           run_parallel ./mt-kahypar/application/MtKaHyPar -h $DATA_DIR/$GRAPH_DIR/$graph/$graph.hgr --d-changes-file $DATA_DIR/$GRAPH_DIR/$graph/${graph%.hgr}.$CHANGELIST_ENDING --preset-type=mutable -o km1 -k $k -e 0.03 -v 0 --p-enable-community-detection=0 --d-setup-moves-count 1 --d-strategy "localFM_rebalance_vcycle" --d-sb-threshold 5 --d-fm-buffer 100 --seed $seed --d-result-folder "../$RESULTS_DIR/$GRAPH_DIR/" --d-stop-vcycle 0 --d-server 1
           echo "Running Greedy Vcycle 5% Strategy for graph $graph with k=$k and seed=$seed"
@@ -156,13 +159,13 @@ for k in "${KS[@]}"; do
   done
 done
 
-# ===========
-# Vcycle Step
-# ===========
+# =========================
+# Vcycle Stepsize Benchmark
+# =========================
 
 GRAPH_DIR="random_mixed_changelists"
 CHANGELIST_ENDING="reduced_25.random_mixed_changes_20"
-VSTEP_RESULTS_DIR="${RESULTS_DIR}/random_mixed_changelists_vcycle_step"
+VSTEP_RESULTS_DIR="${RESULTS_DIR}/random_mixed_changelists_vcycle_stepsize"
 
 mkdir -p "../$VSTEP_RESULTS_DIR" || exit
 

@@ -127,7 +127,7 @@ plot_combined <- function(p1, p2) {
     combined_plot <- (p1 + p2 + plot_layout(nrow = 1, widths = c(1, 1.5), guides = "collect")) &
         theme(legend.position = "bottom")
 
-    save(file_name = "parameter-tuning_small_blocks_combined", plot_dir = plot_dir, plot = combined_plot, width = 7, height = 2.2)
+    save(file_name = "fig_6_parameter-tuning_small_blocks_combined", plot_dir = plot_dir, plot = combined_plot, width = 7, height = 2.2)
 }
 
 # =============================================================================

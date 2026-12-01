@@ -41,7 +41,7 @@ plot_time <- function(df) {
             legend.position = "bottom",
             plot.margin = margin(5, 5, 5, 5),
         )
-    save(file_name = "parameter-tuning_random_mixed_time_vs_n", plot_dir = plot_dir, plot = p, width = 3.3, height = 2.2)
+    save(file_name = "fig_8_parameter-tuning_random_mixed_time_vs_n", plot_dir = plot_dir, plot = p, width = 3.3, height = 2.2)
 }
 
 # =============================================================================

@@ -100,7 +100,7 @@ plot_other_timings <- function(df) {
         ) +
         guides(fill = guide_legend(nrow = 1, byrow = TRUE))
 
-    save(file_name = "parameter-tuning_random_mixed_subtimings", plot_dir = plot_dir, plot = p, width = 3.3, height = 2)
+    save(file_name = "fig_4_parameter-tuning_random_mixed_subtimings", plot_dir = plot_dir, plot = p, width = 3.3, height = 2)
 }
 
 # =============================================================================

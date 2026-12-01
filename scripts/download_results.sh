@@ -1,3 +1,5 @@
+set -euo pipefail
+
 DATA_DIR="${PWD}/../benchmark_results/data"
 
 if [ ! -d "$DATA_DIR" ]; then
