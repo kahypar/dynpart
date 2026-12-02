@@ -136,7 +136,6 @@ df <- get_df_processed(file.path(data_dir, "random_mixed_changelists"))
 
 # average all values over the runs and seeds
 df <- df %>%
-    filter(k != 128) %>%
     group_by(strategy, graph, changes_processed_pct, k) %>%
     summarise(km1 = mean(km1), time = mean(time), .groups = "drop")
 

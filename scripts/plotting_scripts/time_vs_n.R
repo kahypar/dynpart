@@ -23,13 +23,14 @@ plot_time <- function(df) {
     df <- df %>%
         filter(changes_processed_pct == 100)
 
-    p <- ggplot(df, aes(x = hypernodes, y = time / pins, color = strategy)) +
+    p <- ggplot(df, aes(x = pins, y = time / change, color = strategy)) +
         geom_point(size = 0.5) +
         scale_color_algo() +
         xlab("\\#Pins") +
-        ylab("Runtime per Change") +
+        ylab("Runtime per Change [s]") +
         # use 10^-5 instead of e-05 in the axis labels
         scale_y_continuous(trans = "log10", labels = scales::trans_format("log10", scales::math_format(10^.x))) +
+        scale_x_continuous(trans = "log10", labels = scales::trans_format("log10", scales::math_format(10^.x))) +
         theme_paper() +
         theme(
             legend.key.spacing.y = unit(-0.1, "cm"),
@@ -41,7 +42,7 @@ plot_time <- function(df) {
             legend.position = "bottom",
             plot.margin = margin(5, 5, 5, 5),
         )
-    save(file_name = "fig_8_parameter-tuning_random_mixed_time_vs_n", plot_dir = plot_dir, plot = p, width = 3.3, height = 2.2)
+    save(file_name = "fig_8_parameter-tuning_random_mixed_time_vs_n", plot_dir = plot_dir, plot = p, width = 3.3, height = 2.5)
 }
 
 # =============================================================================
@@ -61,7 +62,7 @@ df_time <- df_time %>%
 # average all values over the runs and seeds
 df_time <- df_time %>%
     group_by(strategy, graph, changes_processed_pct, k) %>%
-    summarise(km1 = mean(km1), time = mean(time), localFM_duration_sum = mean(localFM_duration_sum), .groups = "drop")
+    summarise(km1 = mean(km1), time = mean(time), localFM_duration_sum = mean(localFM_duration_sum), change = mean(change), .groups = "drop")
 
 # read csv file with graph properties 
 df_graph_properties <- read.csv(file.path("graphs.csv"), sep = " ", header = TRUE)
@@ -78,7 +79,7 @@ df_time <- df_time %>%
 df_time <- df_time %>%
     filter(k != 128) %>%
     group_by(strategy, graph, changes_processed_pct) %>%
-    summarise(km1 = geometric_mean(km1), time = geometric_mean(time), localFM_duration_sum = geometric_mean(localFM_duration_sum), hypernodes = mean(hypernodes), pins = mean(pins), .groups = "drop")
+    summarise(km1 = geometric_mean(km1), time = geometric_mean(time), localFM_duration_sum = geometric_mean(localFM_duration_sum), hypernodes = mean(hypernodes), pins = mean(pins), change = mean(change), .groups = "drop")
 
 
 plot_time(df_time)

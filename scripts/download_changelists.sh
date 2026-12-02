@@ -21,3 +21,8 @@ rm -rf $DATA_DIR/dynamic_hypergraph_changelists_random_walk.zip
 wget https://zenodo.org/records/23667029/files/dynamic_hypergraph_changelists_rta.zip?download=1 -O $DATA_DIR/dynamic_hypergraph_changelists_rta.zip
 unzip $DATA_DIR/dynamic_hypergraph_changelists_rta.zip -d $DATA_DIR/rta_changelists
 rm -rf $DATA_DIR/dynamic_hypergraph_changelists_rta.zip 
+
+#streaming changelists
+wget https://zenodo.org/records/23667029/files/streaming.zip?download=1 -O $DATA_DIR/streaming.zip
+unzip $DATA_DIR/streaming.zip -d $DATA_DIR
+rm -rf $DATA_DIR/streaming.zip

@@ -23,5 +23,6 @@ latexmk -pdf fig_5_parameter-tuning_fm_buffer_combined.tex -outdir=../ -auxdir=.
 latexmk -pdf fig_6_parameter-tuning_small_blocks_combined.tex -outdir=../ -auxdir=. # > /dev/null 2>&1
 latexmk -pdf fig_7_parameter-tuning_vcycle_stepsize_combined.tex -outdir=../ -auxdir=. # > /dev/null 2>&1
 latexmk -pdf fig_8_parameter-tuning_random_mixed_time_vs_n.tex -outdir=../ -auxdir=. # > /dev/null 2>&1
+latexmk -pdf fig_9_streaming.tex -outdir=../ -auxdir=. # > /dev/null 2>&1
 
 echo "All Plots created. You can find them in the $RESULTS_DIR/plots directory."

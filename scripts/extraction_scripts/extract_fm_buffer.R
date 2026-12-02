@@ -37,7 +37,7 @@ df <- df %>%
     # Repartition strategy is only simulated for 100 equidistant changes, so we need to perform a interpolation to get the correct time
     mutate(time = if_else(strategy == "repartition", time / row_number * change_count, time)) %>%
     mutate(time = if_else(strategy == "repartition", time * (changes_processed_pct / 100), time)) %>%
-    select(-max_row, -change_count, -change, -row_number) %>%
+    select(-max_row, -change_count, -row_number) %>%
     ungroup()
 
 # create a new directory for each changelist and save a separate csv file for each strategy in the corresponding directory

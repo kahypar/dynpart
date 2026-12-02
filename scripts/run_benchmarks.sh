@@ -135,7 +135,7 @@ done
 
 # ======================
 # Small Blocks Benchmark
-# =====================
+# ======================
 
 GRAPH_DIR="random_mixed_changelists"
 CHANGELIST_ENDING="reduced_25.random_mixed_changes_20"
@@ -144,7 +144,7 @@ SMALL_BLOCKS_RESULTS_DIR="${RESULTS_DIR}/random_mixed_changelists_small_blocks"
 mkdir -p "../$SMALL_BLOCKS_RESULTS_DIR" || exit
 
 # Small block sizes
-TAUS_SUFFIXES=(0 1 2 3 5 10 20 100 2147483647)
+TAUS_SUFFIXES=(0 1 2 5 10 20 100 2147483647)
 
 for k in "${KS[@]}"; do
   for seed in "${SEEDS[@]}"; do
@@ -175,7 +175,7 @@ for k in "${KS[@]}"; do
     for graph in $(ls $DATA_DIR/$GRAPH_DIR); do
       for vstep in "${VSTEPS[@]}"; do
         echo "Running benchmark for graph $graph with k=$k and seed=$seed and vcycle step size=$vstep"
-        run_parallel ./mt-kahypar/application/MtKaHyPar -h $DATA_DIR/$GRAPH_DIR/$graph/$graph.hgr --d-changes-file $DATA_DIR/$GRAPH_DIR/$graph/${graph%.hgr}.$CHANGELIST_ENDING --preset-type=mutable -o km1 -k $k -e 0.03 -v 0 --p-enable-community-detection=0 --d-setup-moves-count 1 --d-strategy "localFM_rebalance_vcycle" --d-sb-threshold 5 --d-fm-buffer 100 --d-vcycle-step-size-pct $vstep --seed $seed --d-result-folder "../$VSTEP_RESULTS_DIR/" --d-stop-vcycle 0
+        run_parallel ./mt-kahypar/application/MtKaHyPar -h $DATA_DIR/$GRAPH_DIR/$graph/$graph.hgr --d-changes-file $DATA_DIR/$GRAPH_DIR/$graph/${graph%.hgr}.$CHANGELIST_ENDING --preset-type=mutable -o km1 -k $k -e 0.03 -v 0 --p-enable-community-detection=0 --d-setup-moves-count 1 --d-strategy "localFM_rebalance_vcycle" --d-sb-threshold 5 --d-fm-buffer 100 --d-vcycle-step-size-pct $vstep --seed $seed --d-result-folder "../$VSTEP_RESULTS_DIR/"
       done
       echo "Running static repartition for graph $graph with k=$k and seed=$seed"
       run_parallel ./mt-kahypar/application/MtKaHyPar -h $DATA_DIR/$GRAPH_DIR/$graph/$graph.hgr --d-changes-file $DATA_DIR/$GRAPH_DIR/$graph/${graph%.hgr}.$CHANGELIST_ENDING --preset-type=mutable -o km1 -k $k -e 0.03 -v 0 --p-enable-community-detection=0 --d-setup-moves-count 1 --d-strategy "repartition" --seed $seed --d-result-folder "../$VSTEP_RESULTS_DIR/"
