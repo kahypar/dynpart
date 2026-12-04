@@ -28,6 +28,27 @@ The results presented in the paper "DynPart: Fully Dynamic Hypergraph Partitioni
 Getting Started
 -----------
 
+### Nix Flake
+
+Nix Flakes were used during the development of DynPart to create a reproducible development environment. To use it, ensure you have the Nix Packet Manager installed and run the following command in the root of the repository:
+
+```sh
+nix develop
+```
+
+### Docker
+
+From the root of the checkout, build the development image and open a shell.
+
+```sh
+docker build -t dynpart-dev .
+docker run --rm -it --user "$(id -u):$(id -g)" -e HOME=/tmp \
+    -v "$PWD:/workspace" dynpart-dev
+```
+To skip the plotting dependencies, build with `docker build --target build-tools -t dynpart-dev .`.
+
+### Manual build
+
 Requirements:
 
  - A 64-bit Linux operating system.
@@ -46,7 +67,9 @@ The following command will install most of the required dependencies on a Ubuntu
 
     sudo apt-get install libtbb-dev libhwloc-dev libboost-program-options-dev
 
-### Build Commands
+ - Plotting dependencies can be found in the flake.nix file.   
+
+#### Build Commands
 
 To build DynPart, use the following commands:
 
