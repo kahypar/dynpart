@@ -9,10 +9,10 @@ Table of Contents
 
    * [DynPart](#dynpart)
    * [Getting Started](#getting-started)
-   * [Running DynPart](#running-dynpart)
-   * [Input Format](#input-format)
    * [Reproducing Results](#reproducing-results)
-   * [Licensing](#licensing)
+   * [Building From Source](#building-from-source)
+   * [Input Format](#input-format)
+   * [Running DynPart](#running-dynpart)
 
 
 DynPart
