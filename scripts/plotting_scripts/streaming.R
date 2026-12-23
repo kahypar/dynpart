@@ -193,7 +193,7 @@ data_dir <- "../../benchmark_results/data"
 plot_dir <- "../../benchmark_results/plots/latex"
 dir.create(plot_dir, showWarnings = FALSE)
 
-df <- read_csv(file.path(data_dir, "streaming.csv"))
+df <- read_csv(file.path(data_dir, "streaming.csv"), show_col_types = FALSE) 
 
 df <- df %>%
     # mutate(km1 = km1 / edges) %>% # convert km1 to cut ratio

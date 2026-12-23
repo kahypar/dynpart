@@ -30,9 +30,13 @@ plot_pareto <- function(df) {
             breaks = c(0.01, 1, 2, 3, 4, 5, 10, 100, 1000, 10000, 20000, 30000, 40000, 50000),
             labels = c("0.01", "1", "2", "3", "4", "5", "10", "100", "1k", "10k", "20k", "30k", "40k", "50k")
         ) +
-        scale_x_break(c(3.5, 10000), scales = 0.5) +
         scale_y_log10() +
         guides(color = guide_legend(ncol = 2), shape = guide_legend(ncol = 1))
+
+    time_range <- range(df$time, na.rm = TRUE)
+    if (all(is.finite(time_range)) && time_range[1] < 3.5 && time_range[2] > 10000) {
+        p <- p + scale_x_break(c(3.5, 10000), scales = 0.5)
+    }
 
     save(file_name = "parameter-tuning_combi_pareto", plot_dir = plot_dir, plot = p, width = 3.2, height = 2.5)
     p
@@ -82,9 +86,13 @@ plot_pareto <- function(df) {
             breaks = c(0, 1, 2, 3, 4, 5, 10, 100, 1000, 10000, 20000, 30000, 40000, 50000),
             labels = c("0", "1", "2", "3", "4", "5", "10", "100", "1k", "10k", "20k", "30k", "40k", "50k")
         ) +
-        scale_x_break(c(3.5, 10000), scales = 0.5) +
         scale_y_log10() +
         guides(color = guide_legend(ncol = 2), shape = guide_legend(ncol = 1))
+
+    time_range <- range(df$time, na.rm = TRUE)
+    if (all(is.finite(time_range)) && time_range[1] < 3.5 && time_range[2] > 10000) {
+        p <- p + scale_x_break(c(3.5, 10000), scales = 0.5)
+    }
 
     save(file_name = "fig_1_parameter-tuning_combi_pareto", plot_dir = plot_dir, plot = p, width = 3.2, height = 2.5)
     p

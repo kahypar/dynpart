@@ -1,11 +1,11 @@
 DATA_DIR="${PWD}/../data"
 
 if [ ! -d "$DATA_DIR" ]; then
-        echo "Creating directory for benchmark result data."
+        echo "Creating directory for benchmark data."
         mkdir -p $DATA_DIR
 fi
 
-echo "=== Downloading benchmark results to ${DATA_DIR}... ==="
+echo "=== Downloading changelists to ${DATA_DIR}... ==="
 
 # random mixed changelists
 wget https://zenodo.org/records/23667029/files/dynamic_hypergraph_changelists_mixed.zip?download=1 -O $DATA_DIR/dynamic_hypergraph_changelists_mixed.zip
@@ -19,7 +19,7 @@ rm -rf $DATA_DIR/dynamic_hypergraph_changelists_random_walk.zip
 
 # rta changelists
 wget https://zenodo.org/records/23667029/files/dynamic_hypergraph_changelists_rta.zip?download=1 -O $DATA_DIR/dynamic_hypergraph_changelists_rta.zip
-unzip $DATA_DIR/dynamic_hypergraph_changelists_rta.zip -d $DATA_DIR/rta_changelists
+unzip $DATA_DIR/dynamic_hypergraph_changelists_rta.zip -d $DATA_DIR
 rm -rf $DATA_DIR/dynamic_hypergraph_changelists_rta.zip 
 
 #streaming changelists

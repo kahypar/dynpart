@@ -24,6 +24,8 @@ Strategy & Connectivity & Time [s] & Connectivity & Time [s] & Connectivity & Ti
 """
 
 for strategy in ["Incremental Refiner", "Localized FM", "Localized FM + V-cycle 10\\%", "Localized FM + V-cycle 5\\%", "Greedy", "Greedy + V-cycle 10\\%", "Greedy + V-cycle 5\\%", "Static Repartition"]:
+    if strategy not in df["strategy"].values:
+        continue
     if strategy == "Greedy":
         latex += "\\midrule\n"
     latex += f"{strategy}"

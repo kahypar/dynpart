@@ -1,3 +1,7 @@
+benchmark_results/plots/*
+scripts/plotting_scripts/.cache.db
+scripts/plotting_scripts/Rplots.pdf
+scripts/plotting_scripts/parameter-tuning_combi_table.csv
 .idea
 cmake-build-debug/*
 clang-debug/*
