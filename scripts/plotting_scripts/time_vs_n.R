@@ -58,6 +58,19 @@ df_time <- df_time %>%
     filter(strategy != "repartition") %>%
     filter(strategy != "greedy_vcycle_5") %>%
     filter(strategy != "greedy_vcycle_10")
+# if there is no change column in df_time create it by setting change to 0.2 times n for each row based on the graph name
+if (!"change" %in% colnames(df_time)) {
+    df_graphs <- read_delim(file.path("graphs.csv"), delim = " ", show_col_types = FALSE)
+    print("Colnames of df_graphs: ")
+    print(colnames(df_graphs))
+    df_graphs <- df_graphs %>%
+        mutate(graph = paste0(graph, ".hgr"))
+    df_time <- df_time %>%
+        left_join(df_graphs, by = "graph") %>%
+        mutate(change = 0.2 * as.numeric(hypernodes))
+}
+
+
 
 # average all values over the runs and seeds
 df_time <- df_time %>%
